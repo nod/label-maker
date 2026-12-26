@@ -153,3 +153,9 @@ Protocol details come from the reverse engineering in
 [phomymo](https://github.com/transcriptionstream/phomymo),
 [phomemo_d30](https://github.com/polskafan/phomemo_d30) and
 [pyphomemo](https://github.com/mkuhlmann/pyphomemo).
+
+The code here was written from scratch; only the printer commands come from them.
+
+## License
+
+[MIT](LICENSE)
