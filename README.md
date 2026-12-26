@@ -24,10 +24,20 @@ You need Go 1.27 or later, and BlueZ (the usual Linux Bluetooth service).
 
     git clone https://github.com/nod/label-maker
     cd label-maker
-    go build -o labelprint .
+    make
 
 The result is one self-contained program. Copy it somewhere on your `PATH`,
 such as `~/.local/bin`, to run it as plain `labelprint`.
+
+To build for other machines, run `make dist`:
+
+| File | For |
+|---|---|
+| `dist/labelprint-linux-amd64` | ordinary PCs |
+| `dist/labelprint-linux-arm64` | Raspberry Pi 3 or later (and Zero 2) with a 64-bit system |
+
+`uname -m` on the Pi should say `aarch64`. The Pi needs only the one file; it
+does not need Go.
 
 ## First print
 
@@ -122,7 +132,7 @@ rubbing fade them over time.
 
 ## Development
 
-    ./test.sh
+    make test
 
 This runs every test, in parallel. The Bluetooth tests need `dbus-daemon`, which
 they use to run a pretend BlueZ and printer, and are skipped without it. The
